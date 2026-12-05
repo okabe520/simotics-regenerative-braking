@@ -4,7 +4,7 @@ In a switching-level Simulink model of a Siemens SIMOTICS 2.2 kW induction motor
 
 ![Speed, DC-link voltage, stator current and brake power during the three stop tests](results/stopping_trace.png)
 
-## Motor data and engineering assumptions
+## Project lineage\n\nThe model extends my April–June 2025 undergraduate induction-motor drive coursework in FOC and SVPWM. The later SIMOTICS study adds a dynamic DC link, brake chopper, protection, and a published Siemens motor parameter set.\n\n## Motor data and engineering assumptions
 
 - **Physical motor** — Siemens SIMOTICS 1LE1001-1AB42-2AA4, three-phase squirrel-cage, 2.2 kW, 400 V Y, 50 Hz, 4.65 A RMS, 1455 rpm, 14.0 N·m nominal shaft torque, 0.0086 kg·m² bare rotor inertia. Base ordering code and inertia come from a Siemens data sheet archived by a distributor. [Siemens model data sheet](https://www.solucionesyservicios.biz/WebRoot/StoreES2/Shops/64466233/58ED/1F04/E2CD/2958/E637/C0A8/2BBA/C12A/1LE1001-1AB42-2AA4_datasheet_en.pdf)
 - **Electrical parameters** — Table 7 of the published automatic motor adaptation (AMA) test on the Siemens motor with that base ordering code plus the `-Z` option suffix. Rs 2.785 Ω, referred Rr 1.885 Ω, Xls = Xlr = 3.349 Ω and Xm = 98.5796 Ω at 50 Hz. Divide by 2π50 to convert reactance to inductance. At 400 V Y and 3% rated slip this loss-simplified equivalent circuit gives 13.83 N·m and 4.12 A RMS, against the catalog's 14.0 N·m and 4.65 A. The inherited plant incorporates stator and rotor copper loss, with ideal bridge and omitted core-loss branch. The validation below is a braking application of the published parameters. [Motor parameter test, Tables 6–8](https://doi.org/10.3390/en18081952)
